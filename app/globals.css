@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f7f5;
+  --foreground: #111111;
+}
+
+* {
+  border-color: #e5e5e5;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "ss01", "cv01", "cv11";
+}
+
+/* Selection */
+::selection {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* Custom scrollbar (subtle) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f7f7f5; }
+  ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 8px; border: 2px solid #f7f7f5; }
+  ::-webkit-scrollbar-thumb:hover { background: #b5b5b5; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Utility: dotted / grid paper texture */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(17,17,17,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,17,17,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.text-balance { text-wrap: balance; }

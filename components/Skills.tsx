@@ -1,0 +1,46 @@
+import { Reveal } from "./motion";
+import { skillGroups } from "@/data/skills";
+
+export default function Skills() {
+  return (
+    <section id="skills" className="border-b border-line bg-paper">
+      <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            02 — Skills
+          </p>
+          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+            The tools I build with.
+          </h2>
+        </Reveal>
+
+        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          {skillGroups.map((group, gi) => (
+            <Reveal key={group.title} delay={gi * 0.05} className="bg-white">
+              <div className="h-full p-7">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">
+                    {group.title}
+                  </h3>
+                  <span className="font-mono text-xs text-muted">
+                    {String(group.items.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink transition-colors hover:border-ink"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
