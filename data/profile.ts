@@ -22,8 +22,8 @@ export const profile = {
   email: "kristianabed28@gmail.com",
   socials: {
     github: "https://github.com/ncho1122",
-    tiktok: "https://www.tiktok.com/@your-handle",
-    instagram: "https://instagram.com/your-handle",
+    tiktok: "https://www.tiktok.com/@ncho_223",
+    instagram: "https://instagram.com/nichooo11",
     twitter: "https://x.com/your-handle",
   },
 
