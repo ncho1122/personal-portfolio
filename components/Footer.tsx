@@ -18,8 +18,8 @@ export default function Footer() {
           <a href={profile.socials.github} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink">
             GitHub
           </a>
-          <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink">
-            LinkedIn
+          <a href={profile.socials.tiktok} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink">
+            TikTok
           </a>
           <a href="#home" className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-ink">
             Back to top <ArrowUp size={14} />

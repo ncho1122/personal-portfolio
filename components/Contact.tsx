@@ -1,12 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Instagram, Twitter, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Twitter, Mail } from "lucide-react";
+import { TikTokIcon } from "./icons";
 import { profile } from "@/data/profile";
 
 const socialItems = [
   { label: "GitHub", href: profile.socials.github, icon: Github },
-  { label: "LinkedIn", href: profile.socials.linkedin, icon: Linkedin },
+  { label: "TikTok", href: profile.socials.tiktok, icon: TikTokIcon },
   { label: "Instagram", href: profile.socials.instagram, icon: Instagram },
   { label: "X / Twitter", href: profile.socials.twitter, icon: Twitter },
 ];
