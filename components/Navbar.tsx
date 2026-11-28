@@ -11,6 +11,7 @@ const links = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
+  { label: "Guestbook", href: "#guestbook" },
 ];
 
 export default function Navbar() {
