@@ -5,7 +5,7 @@
 
 export const profile = {
   // Display name shown in the hero. Change "YOUR NAME" to your name.
-  displayName: "YOUR NAME",
+  displayName: "Kristian Nicholas Abednego",
   // Short label under the name.
   role: "Full-Stack Developer",
   location: "Indonesia",
@@ -19,7 +19,7 @@ export const profile = {
   githubUsername: "ncho1122",
 
   // Contact — replace placeholders with your real details.
-  email: "hello@example.com",
+  email: "kristianabed28@gmail.com",
   socials: {
     github: "https://github.com/ncho1122",
     linkedin: "https://linkedin.com/in/your-handle",
