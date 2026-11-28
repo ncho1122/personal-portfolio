@@ -21,6 +21,14 @@ export async function POST(req: Request) {
     if (!v.ok) {
       return NextResponse.json({ ok: false, error: "Please fix the highlighted fields.", fields: v.errors }, { status: 400 });
     }
+    const resendKey = process.env.RESEND_API_KEY;
+    if (!isDbConfigured() && !resendKey) {
+      return NextResponse.json(
+        { ok: false, error: `The contact form isn't fully set up yet. Please email me directly at ${profile.email}.` },
+        { status: 503 }
+      );
+    }
+
     if (isDbConfigured()) {
       try {
         await getDb()!.insertContact({ name: v.name, email: v.email, message: v.message });
@@ -29,7 +37,6 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: false, error: "Could not save your message right now. Please email me directly." }, { status: 500 });
       }
     }
-    const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
       const resend = new Resend(resendKey);
       const from = process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>";
