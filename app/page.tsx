@@ -4,18 +4,21 @@ import About from "@/components/About";
 import Skills from "@/components/Skills";
 import GitHubProfile from "@/components/GitHubProfile";
 import Projects from "@/components/Projects";
+import CertificationsSection from "@/components/CertificationsSection";
 import Journey from "@/components/Journey";
 import Contact from "@/components/Contact";
 import GetInTouch from "@/components/GetInTouch";
 import GuestbookSection from "@/components/GuestbookSection";
 import Footer from "@/components/Footer";
 import { getGitHubData } from "@/lib/github";
+import { certificates, isValidCertificate } from "@/data/certificates";
 import { profile } from "@/data/profile";
 
 export const revalidate = 3600;
 
 export default async function Home() {
   const github = await getGitHubData(profile.githubUsername);
+  const certs = certificates.filter(isValidCertificate);
 
   return (
     <>
@@ -26,6 +29,7 @@ export default async function Home() {
         <Skills />
         <GitHubProfile data={github} />
         <Projects data={github} />
+        <CertificationsSection items={certs} />
         <Journey />
         <Contact />
         <GetInTouch />

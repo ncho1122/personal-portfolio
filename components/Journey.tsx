@@ -7,7 +7,7 @@ export default function Journey() {
       <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            04 — Journey
+            06 — Journey
           </p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
             How I got here.

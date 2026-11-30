@@ -8,5 +8,11 @@ const nextConfig = {
     ],
   },
   reactStrictMode: true,
+  async redirects() {
+    return [
+      // Old standalone page -> homepage section
+      { source: "/certificates", destination: "/#certifications", permanent: false },
+    ];
+  },
 };
 export default nextConfig;

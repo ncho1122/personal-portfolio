@@ -6,7 +6,7 @@ export default function GetInTouch() {
     <section id="get-in-touch" className="border-b border-line bg-paper">
       <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">07 — Get in Touch</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">08 — Get in Touch</p>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
             Send me a message.
           </h2>

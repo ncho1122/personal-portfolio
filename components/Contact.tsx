@@ -67,7 +67,7 @@ export default function Contact() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">
-            06 — Contact
+            07 — Contact
           </p>
           <h2 className="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             Have an idea? Let&apos;s make it real.

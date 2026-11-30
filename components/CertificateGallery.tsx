@@ -278,61 +278,59 @@ export default function CertificateGallery({ items }: { items: Certificate[] }) 
   );
 
   return (
-    <section className="border-b border-line">
-      <div className="mx-auto max-w-shell px-6 py-16 sm:py-24">
-        {/* Filter bar */}
-        <div className="flex flex-wrap items-center gap-2">
-          {categories.map((cat) => {
-            const isActive = cat === active;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActive(cat)}
-                aria-pressed={isActive}
-                className={`inline-flex min-h-[40px] items-center rounded-full border px-4 py-2 text-sm transition-colors ${
-                  isActive
-                    ? "border-ink bg-ink text-white"
-                    : "border-line bg-white text-muted hover:border-ink hover:text-ink"
-                }`}
-              >
-                {cat}
-                <span className={`ml-2 font-mono text-xs ${isActive ? "text-white/60" : "text-muted/70"}`}>
-                  {cat === "All" ? items.length : items.filter((c) => c.category === cat).length}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Grid */}
-        {filtered.length > 0 ? (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((cert, i) => (
-              <CertificateCard
-                key={cert.id}
-                cert={cert}
-                index={i}
-                onOpen={() => setSelected(cert)}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-10 rounded-xl border border-dashed border-line bg-paper p-12 text-center">
-            <Award className="mx-auto text-muted" size={30} />
-            <h3 className="mt-4 text-lg font-semibold">No certificates in this category</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-              Try another category, or check back soon.
-            </p>
-          </div>
-        )}
+    <div>
+      {/* Filter bar */}
+      <div className="flex flex-wrap items-center gap-2">
+        {categories.map((cat) => {
+          const isActive = cat === active;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActive(cat)}
+              aria-pressed={isActive}
+              className={`inline-flex min-h-[40px] items-center rounded-full border px-4 py-2 text-sm transition-colors ${
+                isActive
+                  ? "border-ink bg-ink text-white"
+                  : "border-line bg-white text-muted hover:border-ink hover:text-ink"
+              }`}
+            >
+              {cat}
+              <span className={`ml-2 font-mono text-xs ${isActive ? "text-white/60" : "text-muted/70"}`}>
+                {cat === "All" ? items.length : items.filter((c) => c.category === cat).length}
+              </span>
+            </button>
+          );
+        })}
       </div>
+
+      {/* Grid */}
+      {filtered.length > 0 ? (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((cert, i) => (
+            <CertificateCard
+              key={cert.id}
+              cert={cert}
+              index={i}
+              onOpen={() => setSelected(cert)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-10 rounded-xl border border-dashed border-line bg-white p-12 text-center">
+          <Award className="mx-auto text-muted" size={30} />
+          <h3 className="mt-4 text-lg font-semibold">No certificates in this category</h3>
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+            Try another category, or check back soon.
+          </p>
+        </div>
+      )}
 
       <AnimatePresence>
         {selected && (
           <CertificateModal cert={selected} onClose={() => setSelected(null)} />
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 }
