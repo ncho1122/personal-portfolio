@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Star, GitFork, ArrowUpRight, Github, FolderGit2 } from "lucide-react";
 import { Reveal } from "./motion";
 import type { GitHubData, GitHubRepo } from "@/lib/types";
@@ -21,8 +22,15 @@ const LANG_COLORS: Record<string, string> = {
 
 function RepoCard({ repo, index }: { repo: GitHubRepo; index: number }) {
   const reduce = useReducedMotion();
+  const cardRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
   return (
     <motion.article
+      ref={cardRef}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -37,13 +45,18 @@ function RepoCard({ repo, index }: { repo: GitHubRepo; index: number }) {
         className="relative block aspect-[16/10] overflow-hidden border-b border-line bg-paper"
         aria-label={`View ${repo.name} on GitHub`}
       >
-        <Image
-          src={`https://opengraph.githubassets.com/1/ncho1122/${repo.name}`}
-          alt={`Preview of ${repo.name}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]"
-        />
+        <motion.div
+          style={reduce ? undefined : { y: imgY, willChange: "transform" }}
+          className="absolute inset-0 scale-110"
+        >
+          <Image
+            src={`https://opengraph.githubassets.com/1/ncho1122/${repo.name}`}
+            alt={`Preview of ${repo.name}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+          />
+        </motion.div>
         <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
           <ArrowUpRight size={16} />
         </span>

@@ -1,7 +1,11 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./motion";
 import { skillGroups } from "@/data/skills";
 
 export default function Skills() {
+  const reduce = useReducedMotion();
   return (
     <section id="skills" className="border-b border-line bg-paper">
       <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
@@ -14,9 +18,29 @@ export default function Skills() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-          {skillGroups.map((group, gi) => (
-            <Reveal key={group.title} delay={gi * 0.05} className="bg-white">
+        <motion.div
+          initial={reduce ? false : "hidden"}
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.1 } },
+          }}
+          className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2"
+        >
+          {skillGroups.map((group) => (
+            <motion.div
+              key={group.title}
+              variants={{
+                hidden: reduce ? {} : { opacity: 0, y: 26 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                },
+              }}
+              className="bg-white"
+            >
               <div className="h-full p-7">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">
@@ -37,9 +61,9 @@ export default function Skills() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

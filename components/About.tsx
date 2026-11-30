@@ -1,4 +1,5 @@
 import { Reveal } from "./motion";
+import AboutVisual from "./AboutVisual";
 import { profile } from "@/data/profile";
 
 const interests = [
@@ -52,6 +53,24 @@ export default function About() {
                 ))}
               </ul>
             </Reveal>
+          </div>
+        </div>
+
+        {/* Depth visual — parallax stacked cards */}
+        <div className="mt-16 grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Reveal>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                Depth
+              </p>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+                Layered thinking — from the interface you touch to the
+                infrastructure that runs quietly behind it.
+              </p>
+            </Reveal>
+          </div>
+          <div className="md:col-span-7 md:col-start-6">
+            <AboutVisual />
           </div>
         </div>
       </div>

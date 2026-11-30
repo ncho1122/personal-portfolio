@@ -3,9 +3,13 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
+import { useSectionScroll, ParallaxLayer } from "./parallax";
 
 export default function Hero() {
   const reduce = useReducedMotion();
+  const { ref, progress } = useSectionScroll<HTMLElement>();
+  const firstName = profile.displayName.split(" ")[0];
+
   const container = {
     hidden: {},
     show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
@@ -21,10 +25,55 @@ export default function Hero() {
 
   return (
     <section
+      ref={ref}
       id="home"
       className="relative overflow-hidden border-b border-line bg-grid"
     >
-      <div className="mx-auto flex min-h-[100svh] max-w-shell flex-col justify-center px-6 pb-20 pt-28">
+      {/* LAYER 1 — background 0.15x */}
+      <ParallaxLayer
+        progress={progress}
+        speed={0.15}
+        distance={260}
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute left-1/2 top-[-20%] h-[70vh] w-[70vh] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(17,17,17,0.05),transparent_70%)]" />
+        <span
+          className="absolute -bottom-[6vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap text-[26vw] font-bold leading-none tracking-tighter text-transparent"
+          style={{ WebkitTextStroke: "1px rgba(17,17,17,0.06)" }}
+        >
+          {firstName}
+        </span>
+      </ParallaxLayer>
+
+      {/* LAYER 2 — far 0.4x */}
+      <ParallaxLayer
+        progress={progress}
+        speed={0.4}
+        distance={260}
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute right-[8%] top-[18%] h-24 w-24 rotate-12 rounded-lg border border-ink/10" />
+        <div className="absolute left-[6%] top-[62%] h-16 w-16 -rotate-6 rounded-md border border-ink/10" />
+        <span className="absolute left-[18%] top-[24%] font-mono text-2xl text-ink/15">+</span>
+        <span className="absolute right-[22%] bottom-[26%] font-mono text-3xl text-ink/10">+</span>
+        <div className="absolute left-0 right-0 top-[38%] h-px bg-ink/[0.06]" />
+      </ParallaxLayer>
+
+      {/* LAYER 3 — near 0.7x */}
+      <ParallaxLayer
+        progress={progress}
+        speed={0.7}
+        distance={260}
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute right-[14%] top-[30%] h-40 w-40 rounded-full border border-ink/10" />
+        <div className="absolute right-[18%] top-[34%] h-24 w-24 rounded-full border border-ink/[0.07]" />
+        <div className="absolute left-[10%] bottom-[20%] h-2 w-2 rounded-full bg-ink/20" />
+        <div className="absolute left-[12%] bottom-[16%] h-1.5 w-1.5 rounded-full bg-ink/15" />
+      </ParallaxLayer>
+
+      {/* LAYER 4 — content 1.0x (natural scroll) */}
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-shell flex-col justify-center px-6 pb-20 pt-28">
         <motion.div
           variants={container}
           initial={reduce ? false : "hidden"}
@@ -93,7 +142,7 @@ export default function Hero() {
       </div>
 
       {/* bottom meta row */}
-      <div className="mx-auto flex max-w-shell items-center justify-between px-6 pb-8 text-xs font-mono uppercase tracking-widest text-muted">
+      <div className="relative z-10 mx-auto flex max-w-shell items-center justify-between px-6 pb-8 text-xs font-mono uppercase tracking-widest text-muted">
         <span>{profile.location}</span>
         <span className="hidden sm:inline">Scroll to explore ↓</span>
       </div>
