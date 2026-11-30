@@ -62,3 +62,30 @@ body {
 section[id] {
   scroll-margin-top: 5rem;
 }
+
+/* ── Animated preloader ─────────────────────────────────── */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+/* Returning visitors (already loaded this session): never flash it */
+html.preloader-skip .preloader {
+  display: none !important;
+}
+
+/* Preloader entrance — CSS so it animates before hydration (no blank flash) */
+@keyframes preFadeScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes preFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pre-kn   { animation: preFadeScale 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.pre-name { animation: preFadeUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.25s both; }
+.pre-tag  { animation: preFadeUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
+@media (prefers-reduced-motion: reduce) {
+  .pre-kn, .pre-name, .pre-tag { animation: none; opacity: 1; transform: none; }
+}

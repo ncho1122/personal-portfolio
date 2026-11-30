@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import Preloader from "@/components/Preloader";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -58,8 +59,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          // Runs before first paint: returning visitors never see the overlay.
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('kn_preloaded')==='1'){document.documentElement.classList.add('preloader-skip')}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="font-sans antialiased">
+        <Preloader />
+        {children}
+      </body>
     </html>
   );
 }
