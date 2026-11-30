@@ -21,7 +21,7 @@ export default function Footer() {
           <a href={profile.socials.tiktok} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink">
             TikTok
           </a>
-          <a href="#home" className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-ink">
+          <a href="/#home" className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-ink">
             Back to top <ArrowUp size={14} />
           </a>
         </div>

@@ -6,12 +6,13 @@ import { Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-  { label: "Guestbook", href: "#guestbook" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Certifications", href: "/certificates" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Guestbook", href: "/#guestbook" },
 ];
 
 export default function Navbar() {
@@ -46,7 +47,7 @@ export default function Navbar() {
         className="mx-auto flex h-16 max-w-shell items-center justify-between px-6"
       >
         <a
-          href="#home"
+          href="/"
           className="group inline-flex items-center gap-2 text-sm font-semibold tracking-tight"
         >
           <span className="grid h-7 w-7 place-items-center rounded-md bg-ink text-[13px] font-bold text-white">
