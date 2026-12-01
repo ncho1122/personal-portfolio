@@ -4,12 +4,12 @@ import EducationTimeline from "./EducationTimeline";
 import { profile } from "@/data/profile";
 
 const interests = [
-  "Building modern websites",
-  "Developing backend systems",
+  "Building modern web apps",
   "Exploring new technologies",
+  "Integrating AI capabilities",
+  "Developing backend systems",
   "Working with APIs",
-  "Experimenting with AI integrations",
-  "Learning through personal projects",
+  "Shipping personal projects",
 ];
 
 export default function About() {
@@ -30,22 +30,19 @@ export default function About() {
 
           <div className="md:col-span-8 md:col-start-6">
             <Reveal delay={0.05}>
-              <p className="text-balance text-xl leading-relaxed text-ink sm:text-2xl">
-                I&apos;m a {profile.role} based in {profile.location}, focused on
-                turning ideas into clean, functional digital experiences.
-              </p>
+              <h2 className="max-w-3xl text-balance text-2xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-3xl lg:text-4xl">
+                I&apos;m a Full-Stack Developer based in Surakarta, Indonesia,
+                building modern web applications and AI-powered solutions.
+              </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-6 leading-relaxed text-muted">
-                I enjoy building things for the web end to end — from crafting
-                interfaces to wiring up the systems behind them. Lately I&apos;ve
-                been diving into AI integrations and automation, and I learn best
-                by shipping small personal projects and seeing what breaks.
+              <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
+                I enjoy building web products end to end—from responsive interfaces to reliable backend systems and APIs. Alongside web development, I actively experiment with AI integrations and automation. Most of my growth comes from exploring new technologies and sharpening my skills through hands-on personal projects.
               </p>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+              <ul aria-label="What I do" className="mt-10 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                 {interests.map((it) => (
                   <li key={it} className="flex items-center gap-3 text-sm text-ink">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
