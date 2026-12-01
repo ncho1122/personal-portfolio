@@ -41,6 +41,7 @@ export const education: EducationEntry[] = [
     period: "2016–2023",
     status: "completed",
     mapsUrl: "https://maps.app.goo.gl/sEXCaUG9DnqRAh6n9",
+    logo: "/schools/sd.png",
   },
   {
     id: "smp",
@@ -50,6 +51,7 @@ export const education: EducationEntry[] = [
     period: "2023–2026",
     status: "completed",
     mapsUrl: "https://maps.app.goo.gl/dBe58zQaMqeB2Yc29",
+    logo: "/schools/smp.png",
   },
   {
     id: "sma",
@@ -60,5 +62,6 @@ export const education: EducationEntry[] = [
     status: "current",
     grade: "Grade 10 (Kelas X)",
     mapsUrl: "https://maps.app.goo.gl/BS9ueWifxdwsug3y6",
+    logo: "/schools/sma.png",
   },
 ];

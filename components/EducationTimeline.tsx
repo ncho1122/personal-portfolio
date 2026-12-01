@@ -1,25 +1,33 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { Reveal } from "./motion";
 import { education, type EducationEntry } from "@/data/education";
 
 function SchoolMark({ entry, current }: { entry: EducationEntry; current: boolean }) {
-  if (entry.logo) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  if (entry.logo && !imageFailed) {
     return (
-      <Image
-        src={entry.logo}
-        alt=""
-        width={36}
-        height={36}
-        className="h-9 w-9 shrink-0 rounded-md border border-line bg-white object-contain"
-      />
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-line bg-white p-1.5">
+        <Image
+          src={entry.logo}
+          alt={`${entry.school} logo`}
+          width={48}
+          height={48}
+          className="h-full w-full object-contain"
+          onError={() => setImageFailed(true)}
+        />
+      </span>
     );
   }
 
   return (
     <span
       aria-hidden="true"
-      className={`grid h-9 w-9 shrink-0 place-items-center rounded-md border font-mono text-[11px] leading-none ${
+      className={`grid h-12 w-12 shrink-0 place-items-center rounded-md border font-mono text-xs leading-none ${
         current ? "border-ink bg-ink text-white" : "border-line bg-paper text-ink/70"
       }`}
     >
