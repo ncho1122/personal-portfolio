@@ -1,121 +1,121 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-const KEY = "kn_preloaded";
-const MIN_MS = 1100; // don't flash too fast to be seen
-const MAX_MS = 2600; // never block the site longer than this
+const SESSION_KEY = "kn_preloaded";
 
 export default function Preloader() {
-  const reduce = useReducedMotion();
-  // Render on the server too (no content flash for first-time visitors).
-  // Returning visitors are hidden by the `preloader-skip` class set in <head>.
-  const [show, setShow] = useState(true);
-  const [progress, setProgress] = useState(8);
-  const [leaving, setLeaving] = useState(false);
-
-  const started = useRef(0);
-  const targetRef = useRef(0);
-  const shownRef = useRef(8);
-  const rafRef = useRef(0);
-  const doneRef = useRef(false);
+  const reduceMotion = useReducedMotion();
+  const [visible, setVisible] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
 
   useEffect(() => {
-    let seen = false;
     try {
-      seen = sessionStorage.getItem(KEY) === "1";
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        setVisible(false);
+        return;
+      }
     } catch {
-      /* private mode */
-    }
-    if (seen) {
-      setShow(false);
-      return;
+      // Storage may be unavailable in private browsing; the loader still works.
     }
 
-    started.current = performance.now();
+    let cancelled = false;
+    let frame = 0;
+    let paintedFrames = 0;
+    let ready = false;
+    let domReady = document.readyState !== "loading";
+    let fontsReady = !document.fonts;
 
-    // Real readiness milestones — progress reflects actual page state.
-    const m = { dom: false, load: false, fonts: false };
-    const compute = () => {
-      let t = 8; // baseline: bar is alive immediately
-      if (m.dom) t += 34;
-      if (m.load) t += 38;
-      if (m.fonts) t += 20;
-      targetRef.current = Math.min(100, t);
-    };
-    compute();
-    const mark = (k: keyof typeof m) => {
-      m[k] = true;
-      compute();
+    const updateReadiness = () => {
+      ready = domReady && fontsReady && paintedFrames >= 2;
+      if (ready) {
+        try {
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch {
+          // Ignore storage failures; the current visit still completes normally.
+        }
+      }
     };
 
-    if (document.readyState === "complete") {
-      mark("dom");
-      mark("load");
-    } else {
-      const onReady = () => {
-        if (document.readyState !== "loading") mark("dom");
-      };
-      document.addEventListener("readystatechange", onReady);
-      window.addEventListener("load", () => mark("load"), { once: true });
+    const onDomReady = () => {
+      domReady = true;
+      updateReadiness();
+    };
+    if (!domReady) {
+      document.addEventListener("DOMContentLoaded", onDomReady, { once: true });
     }
 
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => mark("fonts")).catch(() => mark("fonts"));
-    } else {
-      mark("fonts");
+    if (document.fonts) {
+      document.fonts.ready.then(
+        () => {
+          if (cancelled) return;
+          fontsReady = true;
+          updateReadiness();
+        },
+        () => {
+          if (cancelled) return;
+          // A failed optional font should not leave the page behind an overlay.
+          fontsReady = true;
+          updateReadiness();
+        }
+      );
     }
 
     const tick = () => {
-      const elapsed = performance.now() - started.current;
-      const cur = shownRef.current;
-      const tgt = targetRef.current;
-      // Time-based floor: keeps the bar moving while real resources load,
-      // but it can never reach 100% on its own (capped at 90%).
-      const floor = Math.min(90, 8 + (elapsed / MAX_MS) * 82);
-      const eased = cur + (tgt - cur) * 0.12;
-      const next = Math.max(eased, Math.min(floor, tgt >= 100 ? 100 : 90));
-      shownRef.current = next;
+      if (cancelled) return;
+      paintedFrames += 1;
+      updateReadiness();
+
+      const target = ready
+        ? 100
+        : Math.min(92, (domReady ? 52 : 8) + (fontsReady ? 32 : 0) + (paintedFrames > 0 ? 8 : 0));
+      const current = progressRef.current;
+      const next = current + (target - current) * 0.22;
+      progressRef.current = next;
       setProgress(Math.min(100, Math.round(next)));
 
-      const ready = tgt >= 100 && next >= 99.2;
-      const minDone = elapsed >= MIN_MS;
-      const maxed = elapsed >= MAX_MS;
-
-      if (!doneRef.current && ((ready && minDone) || maxed)) {
-        doneRef.current = true;
+      if (ready && next >= 99.5) {
+        progressRef.current = 100;
         setProgress(100);
-        try {
-          sessionStorage.setItem(KEY, "1");
-        } catch {
-          /* ignore */
-        }
-        setLeaving(true);
-        window.setTimeout(() => setShow(false), reduce ? 220 : 640);
+        // One paint lets the completed state register before AnimatePresence exits.
+        frame = requestAnimationFrame(() => {
+          if (!cancelled) setVisible(false);
+        });
         return;
       }
-      rafRef.current = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     };
-    rafRef.current = requestAnimationFrame(tick);
 
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [reduce]);
+    frame = requestAnimationFrame(tick);
 
-  const name = "Kristian Nicholas Abednego";
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      document.removeEventListener("DOMContentLoaded", onDomReady);
+    };
+  }, []);
+
+  const exitTransition = reduceMotion
+    ? { duration: 0.15 }
+    : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
     <>
       <noscript>
         <style>{`.preloader{display:none!important}`}</style>
       </noscript>
-      <AnimatePresence>
-        {show && (
+      <AnimatePresence initial={false}>
+        {visible && (
           <motion.div
+            key="portfolio-preloader"
             className="preloader fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-ink px-6 text-white"
             initial={false}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: exitTransition }}
             aria-hidden="true"
+            style={{ pointerEvents: progress >= 100 ? "none" : "auto" }}
           >
             <div className="flex w-full max-w-xs flex-col items-center">
               <span className="pre-kn text-6xl font-semibold tracking-tighter sm:text-7xl">
@@ -123,7 +123,7 @@ export default function Preloader() {
               </span>
 
               <p className="pre-name mt-6 text-center text-sm font-medium tracking-wide text-white/90">
-                {name}
+                Kristian Nicholas Abednego
               </p>
 
               <p className="pre-tag mt-2 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-white/40">
@@ -133,14 +133,13 @@ export default function Preloader() {
               <div className="mt-10 w-full">
                 <div className="h-px w-full overflow-hidden bg-white/15">
                   <motion.div
-                    className="h-full bg-white"
-                    style={{ width: `${progress}%` }}
-                    transition={{ ease: "linear" }}
+                    className="h-full origin-left bg-white"
+                    style={{ scaleX: progress / 100 }}
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-white/40">
                   <span>Loading</span>
-                  <span className={leaving ? "text-white" : ""}>{progress}%</span>
+                  <span>{progress}%</span>
                 </div>
               </div>
             </div>
