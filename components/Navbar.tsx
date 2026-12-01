@@ -48,9 +48,9 @@ export default function Navbar() {
       >
         <a
           href="/"
-          className="group inline-flex items-center gap-2 text-sm font-semibold tracking-tight"
+          className="group inline-flex min-h-[44px] items-center gap-1.5 py-2 text-[13px] font-medium tracking-tight sm:text-sm"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-ink text-[13px] font-bold text-white">
+          <span className="grid h-6 w-6 place-items-center rounded-md bg-ink text-[11px] font-semibold leading-none text-white">
             {profile.displayName === "YOUR NAME" ? "YN" : profile.displayName.charAt(0)}
           </span>
           <span>{profile.displayName === "YOUR NAME" ? "yourname" : profile.displayName}</span>

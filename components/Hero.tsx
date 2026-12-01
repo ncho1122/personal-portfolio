@@ -101,10 +101,9 @@ export default function Hero() {
 
           <motion.h1
             variants={item}
-            className="text-balance text-[15vw] font-semibold leading-[0.92] tracking-tight sm:text-7xl md:text-8xl"
+            className="text-balance text-[13vw] font-semibold leading-[0.94] tracking-tight sm:text-6xl md:text-7xl"
           >
             {profile.displayName}
-            <span className="text-muted">.</span>
           </motion.h1>
 
           <motion.div
