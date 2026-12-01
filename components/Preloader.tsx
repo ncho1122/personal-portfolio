@@ -25,6 +25,7 @@ export default function Preloader() {
     let frame = 0;
     let paintedFrames = 0;
     let ready = false;
+    let exitQueued = false;
     let domReady = document.readyState !== "loading";
     let fontsReady = !document.fonts;
 
@@ -76,13 +77,16 @@ export default function Preloader() {
       progressRef.current = next;
       setProgress(Math.min(100, Math.round(next)));
 
-      if (ready && next >= 99.5) {
+      if (ready) {
+        // Show a true 100% readiness state for one paint before starting exit.
         progressRef.current = 100;
         setProgress(100);
-        // One paint lets the completed state register before AnimatePresence exits.
-        frame = requestAnimationFrame(() => {
-          if (!cancelled) setVisible(false);
-        });
+        if (!exitQueued) {
+          exitQueued = true;
+          frame = requestAnimationFrame(() => {
+            if (!cancelled) setVisible(false);
+          });
+        }
         return;
       }
       frame = requestAnimationFrame(tick);
