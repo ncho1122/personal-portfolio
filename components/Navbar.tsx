@@ -48,12 +48,12 @@ export default function Navbar() {
       >
         <a
           href="/"
-          className="group inline-flex min-h-[44px] items-center gap-1.5 py-2 text-[13px] font-medium tracking-tight sm:text-sm"
+          aria-label="Home"
+          className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center py-2"
         >
-          <span className="grid h-6 w-6 place-items-center rounded-md bg-ink text-[11px] font-semibold leading-none text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-ink text-xs font-semibold leading-none text-white">
             {profile.displayName === "YOUR NAME" ? "YN" : profile.displayName.charAt(0)}
           </span>
-          <span>{profile.displayName === "YOUR NAME" ? "yourname" : profile.displayName}</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">

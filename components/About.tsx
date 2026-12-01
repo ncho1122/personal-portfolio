@@ -1,5 +1,6 @@
 import { Reveal } from "./motion";
 import AboutVisual from "./AboutVisual";
+import EducationTimeline from "./EducationTimeline";
 import { profile } from "@/data/profile";
 
 const interests = [
@@ -53,6 +54,22 @@ export default function About() {
                 ))}
               </ul>
             </Reveal>
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-8 border-t border-line pt-12 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-4">
+            <Reveal>
+              <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                Education
+              </h3>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+                A brief record of my learning journey so far.
+              </p>
+            </Reveal>
+          </div>
+          <div className="md:col-span-7 md:col-start-6">
+            <EducationTimeline />
           </div>
         </div>
 
