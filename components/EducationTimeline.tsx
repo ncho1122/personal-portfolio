@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MapPin } from "lucide-react";
 import { Reveal } from "./motion";
 import { education, type EducationEntry } from "@/data/education";
 
@@ -7,7 +8,7 @@ function SchoolMark({ entry, current }: { entry: EducationEntry; current: boolea
     return (
       <Image
         src={entry.logo}
-        alt={`${entry.school || entry.stage} logo`}
+        alt=""
         width={36}
         height={36}
         className="h-9 w-9 shrink-0 rounded-md border border-line bg-white object-contain"
@@ -33,11 +34,9 @@ export default function EducationTimeline() {
       {education.map((entry, index) => {
         const current = entry.status === "current";
         const isLast = index === education.length - 1;
-        const title = entry.school || entry.stage;
-        const period = entry.period.trim();
 
         return (
-          <li key={entry.id} className={`relative pl-11 sm:pl-14 ${isLast ? "" : "pb-9"}`}>
+          <li key={entry.id} className={`relative pl-11 sm:pl-14 ${isLast ? "" : "pb-4"}`}>
             {!isLast && (
               <span
                 aria-hidden="true"
@@ -46,7 +45,7 @@ export default function EducationTimeline() {
             )}
             <span
               aria-hidden="true"
-              className={`absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full border font-mono text-[11px] leading-none ${
+              className={`absolute left-0 top-4 grid h-8 w-8 place-items-center rounded-full border font-mono text-[11px] leading-none ${
                 current ? "border-ink bg-ink text-white" : "border-line bg-paper text-ink/70"
               }`}
             >
@@ -54,51 +53,56 @@ export default function EducationTimeline() {
             </span>
 
             <Reveal delay={index * 0.06}>
-              <article
-                className={
+              <a
+                href={entry.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex items-start gap-3 rounded-xl border p-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-5 ${
                   current
-                    ? "rounded-xl border border-ink/15 bg-white p-5"
-                    : "pt-0.5"
-                }
+                    ? "border-ink/25 bg-white hover:border-ink/50"
+                    : "border-line bg-white hover:border-ink/30"
+                }`}
               >
-                <div className="flex items-start gap-3">
-                  <SchoolMark entry={entry} current={current} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4
-                        className={`tracking-tight text-ink ${
-                          current ? "text-lg font-semibold" : "text-base font-medium"
-                        }`}
-                      >
-                        {title}
-                      </h4>
-                      {current ? (
-                        <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
-                          Currently Studying
-                        </span>
-                      ) : (
-                        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink/70">
-                          Completed
-                        </span>
-                      )}
-                    </div>
+                <SchoolMark entry={entry} current={current} />
 
-                    {current && entry.grade && (
-                      <p className="mt-2">
-                        <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] tracking-wide text-ink/70">
-                          {entry.grade}
-                        </span>
-                      </p>
+                <div className="min-w-0 flex-1">
+                  <h4
+                    className={`tracking-tight text-ink ${
+                      current ? "text-lg font-semibold" : "text-base font-medium"
+                    }`}
+                  >
+                    {entry.school}
+                  </h4>
+
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted">
+                    {entry.stage} · {entry.period}
+                  </p>
+
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    {current ? (
+                      <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+                        Currently Studying
+                      </span>
+                    ) : (
+                      <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink/70">
+                        Completed
+                      </span>
                     )}
 
-                    {period && (
-                      <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-ink/70">
-                        {period}
-                      </p>
+                    {current && entry.grade && (
+                      <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] tracking-wide text-ink/70">
+                        {entry.grade}
+                      </span>
                     )}
                   </div>
                 </div>
-              </article>
+
+                <MapPin
+                  aria-hidden="true"
+                  size={16}
+                  className="mt-1 shrink-0 text-muted transition-colors group-hover:text-ink"
+                />
+              </a>
             </Reveal>
           </li>
         );

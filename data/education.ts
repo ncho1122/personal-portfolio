@@ -1,14 +1,14 @@
 // ─────────────────────────────────────────────────────────────
-//  EDUCATION — newest first.
+//  EDUCATION — chronological, oldest first (01 → 03).
 //
-//  Only verified facts are filled in. School names, logos and
-//  years are intentionally empty: add them here when you have
-//  them and the timeline updates itself.
-//
-//  school  → shown as the item title once filled
-//  period  → e.g. "2024 — present" or "2018 — 2021"
-//  logo    → optional path under /public, e.g. "/schools/sma.png"
-//            (falls back to the level initials when empty)
+//  school   → official school name
+//  stage    → education level shown under the name
+//  period   → study period exactly as provided
+//  status   → "current" (still studying) or "completed"
+//  grade    → optional, only for the current entry
+//  mapsUrl  → Google Maps link for the school location
+//  logo     → optional path under /public, e.g. "/schools/sma.png"
+//             (falls back to the level initials when empty)
 // ─────────────────────────────────────────────────────────────
 
 export type EducationStatus = "current" | "completed";
@@ -17,43 +17,48 @@ export type EducationEntry = {
   id: string;
   /** Short level code, e.g. "SMA". */
   level: string;
-  /** Full stage name, used as the title until a school name is added. */
+  /** Education level, e.g. "Senior High School". */
   stage: string;
-  /** School name — leave empty until verified. */
+  /** Official school name. */
   school: string;
-  /** Study period — leave empty until verified. */
+  /** Study period, e.g. "2023–2026". */
   period: string;
   status: EducationStatus;
-  /** Only for the current entry, e.g. "Grade 10". */
+  /** Only for the current entry, e.g. "Grade 10 (Kelas X)". */
   grade?: string;
+  /** Google Maps link for the school location. */
+  mapsUrl: string;
   /** Optional logo path under /public. */
   logo?: string;
 };
 
 export const education: EducationEntry[] = [
   {
-    id: "sma",
-    level: "SMA",
-    stage: "Senior High School",
-    school: "",
-    period: "",
-    status: "current",
-    grade: "Grade 10 (Kelas X)",
+    id: "sd",
+    level: "SD",
+    stage: "Elementary School",
+    school: "SD Kristen Pinilih Estu Karangdowo",
+    period: "2016–2023",
+    status: "completed",
+    mapsUrl: "https://maps.app.goo.gl/sEXCaUG9DnqRAh6n9",
   },
   {
     id: "smp",
     level: "SMP",
     stage: "Junior High School",
-    school: "",
-    period: "",
+    school: "SMP Widya Wacana Kartasura",
+    period: "2023–2026",
     status: "completed",
+    mapsUrl: "https://maps.app.goo.gl/dBe58zQaMqeB2Yc29",
   },
   {
-    id: "sd",
-    level: "SD",
-    stage: "Elementary School",
-    school: "",
-    period: "",
-    status: "completed",
+    id: "sma",
+    level: "SMA",
+    stage: "Senior High School",
+    school: "SMA Widya Wacana Surakarta",
+    period: "2026–Present",
+    status: "current",
+    grade: "Grade 10 (Kelas X)",
+    mapsUrl: "https://maps.app.goo.gl/BS9ueWifxdwsug3y6",
   },
 ];
