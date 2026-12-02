@@ -161,6 +161,7 @@ export function RevealHeading({
       {words.map((word, i) => (
         <Fragment key={`${word}-${i}`}>
           <motion.span
+            data-reveal=""
             className="inline-block"
             variants={{
               hidden: { opacity: 0, y: 16 },
