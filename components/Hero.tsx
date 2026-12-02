@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useSectionScroll, ParallaxLayer } from "./parallax";
+import { VIEWPORT } from "./motion";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -77,7 +78,8 @@ export default function Hero() {
         <motion.div
           variants={container}
           initial={reduce ? false : "hidden"}
-          animate="show"
+          whileInView="show"
+          viewport={VIEWPORT}
           className="max-w-4xl"
         >
           {profile.availability && (
