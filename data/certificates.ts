@@ -25,18 +25,14 @@ export type Certificate = {
 };
 
 export const certificates: Certificate[] = [
-  // Example (remove the // to use):
-  // {
-  //   id: "certificate-001",
-  //   title: "Certificate Name",
-  //   issuer: "Organization",
-  //   date: "2026-11-30",
-  //   category: "Technology",
-  //   image: "/certificates/certificate-001.png",
-  //   pdf: "/certificates/certificate-001.pdf",
-  //   credentialId: "",
-  //   verificationUrl: "",
-  // },
+  {
+    id: "certificate-001",
+    title: "C Programing",
+    issuer: "",
+    date: "2026-11-26",
+    category: "Technology",
+    image: "/certificates/image.png",
+  },
 ];
 
 /** Basic sanity checks so a broken entry never breaks the page. */
