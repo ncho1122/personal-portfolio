@@ -27,13 +27,14 @@ export type Certificate = {
 export const certificates: Certificate[] = [
   {
     id: "certificate-001",
-    title: "C Programing",
-    issuer: "",
-    date: "2026-11-26",
+    title: "C Programming",
+    issuer: "BINUS Online",
+    date: "2026-11-14",
     category: "Technology",
     image: "/certificates/image.png",
   },
 ];
+
 
 /** Basic sanity checks so a broken entry never breaks the page. */
 export function isValidCertificate(c: Certificate): boolean {
