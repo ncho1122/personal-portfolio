@@ -44,24 +44,24 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-shell items-center justify-between px-6"
+        className="mx-auto flex h-16 max-w-xs items-center justify-between px-6"
       >
         <a
           href="/"
-          aria-label="Home"
-          className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center py-2"
+          className="group inline-flex items-center gap-2 min-w-[44px] min-h-[44px] py-2 text-sm font-medium tracking-tight"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-ink text-xs font-semibold leading-none text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-ink text-[13px] font-bold text-white">
             {profile.displayName === "YOUR NAME" ? "YN" : profile.displayName.charAt(0)}
           </span>
+          <span>{profile.displayName === "YOUR NAME" ? "yourname" : profile.displayName}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-2 md:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="relative rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
+                className="relative rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink"
               >
                 {l.label}
               </a>
@@ -89,7 +89,7 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="border-t border-line bg-paper md:hidden"
           >
-            <ul className="mx-auto flex max-w-shell flex-col px-6 py-4">
+            <ul className="mx-auto flex max-w-xs flex-col px-6 py-4">
               {links.map((l, i) => (
                 <motion.li
                   key={l.href}

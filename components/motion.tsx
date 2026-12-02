@@ -171,7 +171,7 @@ export function MaskReveal({
             data-reveal=""
             className="block will-change-transform"
             variants={{
-              hidden: reduce ? {} : { y: "115%", opacity: 0 },
+              hidden: reduce ? { y: "0%", opacity: 1 } : { y: "115%", opacity: 0 },
               show: {
                 y: "0%",
                 opacity: 1,
