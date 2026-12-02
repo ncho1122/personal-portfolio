@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 // One easing curve for the whole site so motion reads as authored, not assembled.
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -17,6 +17,7 @@ const TAGS = {
   ul: motion.ul,
   ol: motion.ol,
   section: motion.section,
+  h1: motion.h1,
   h2: motion.h2,
   h3: motion.h3,
   p: motion.p,
@@ -124,54 +125,63 @@ export function RevealItem({
 }
 
 /**
- * Word-level reveal for section headings only — the one place where splitting
- * text earns its keep. Words stay real text nodes, so screen readers and
- * search engines read the heading normally.
+ * Heading reveal behind a clipping mask: the line starts below its own box and
+ * rises into place. The wrapper owns the overflow clip and carries a little
+ * bottom padding so descenders (g, y, p) are never cut off.
+ *
+ * Pass `lines` only when the heading has deliberate line breaks worth
+ * staggering; otherwise one mask for the whole heading reads calmer.
  */
-export function RevealHeading({
+export function MaskReveal({
   text,
+  lines,
   className,
   as = "h2",
   delay = 0,
+  stagger = 0.09,
 }: {
-  text: string;
+  text?: string;
+  lines?: string[];
   className?: string;
   as?: Tag;
   delay?: number;
+  stagger?: number;
 }) {
   const reduce = useReducedMotion();
   const Comp = TAGS[as] as typeof motion.h2;
-  const words = text.split(" ");
+  const rows = lines && lines.length > 0 ? lines : text ? [text] : [];
 
-  if (reduce) {
-    return <Comp className={className}>{text}</Comp>;
-  }
-
+  // The DOM stays identical whether or not motion is reduced — only the
+  // variant values change. Branching the markup here would desync the server
+  // render from the client and throw a hydration error.
   return (
     <Comp
       className={className}
-      initial="hidden"
+      initial={reduce ? false : "hidden"}
       whileInView="show"
       viewport={VIEWPORT}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: 0.045, delayChildren: delay } },
+        show: { transition: { staggerChildren: stagger, delayChildren: delay } },
       }}
     >
-      {words.map((word, i) => (
-        <Fragment key={`${word}-${i}`}>
+      {rows.map((row, i) => (
+        <span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
           <motion.span
             data-reveal=""
-            className="inline-block"
+            className="block will-change-transform"
             variants={{
-              hidden: { opacity: 0, y: 16 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+              hidden: reduce ? {} : { y: "115%", opacity: 0 },
+              show: {
+                y: "0%",
+                opacity: 1,
+                transition: { duration: 0.85, ease: EASE },
+              },
             }}
           >
-            {word}
+            {row}
           </motion.span>
-          {i < words.length - 1 ? " " : null}
-        </Fragment>
+        </span>
       ))}
     </Comp>
   );

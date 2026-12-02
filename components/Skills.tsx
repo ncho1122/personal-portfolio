@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { VIEWPORT } from "./motion";
-import { Reveal, RevealHeading } from "./motion";
+import { Reveal, MaskReveal } from "./motion";
 import { skillGroups } from "@/data/skills";
 
 export default function Skills() {
@@ -14,7 +14,7 @@ export default function Skills() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             02 — Skills
           </p>
-          <RevealHeading
+          <MaskReveal
             text="The tools I build with."
             className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
           />

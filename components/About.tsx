@@ -1,4 +1,4 @@
-import { Reveal, RevealHeading, RevealGroup, RevealItem } from "./motion";
+import { Reveal, MaskReveal, RevealGroup, RevealItem } from "./motion";
 import AboutVisual from "./AboutVisual";
 import EducationTimeline from "./EducationTimeline";
 import { profile } from "@/data/profile";
@@ -22,7 +22,7 @@ export default function About() {
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
                 01 — About
               </p>
-              <RevealHeading
+              <MaskReveal
                 text="A little about me."
                 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
               />
@@ -30,12 +30,12 @@ export default function About() {
           </div>
 
           <div className="md:col-span-8 md:col-start-6">
-            <Reveal delay={0.05}>
-              <h2 className="max-w-3xl text-balance text-2xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-3xl lg:text-4xl">
-                I&apos;m a Full-Stack Developer based in Surakarta, Indonesia,
-                building modern web applications and AI-powered solutions.
-              </h2>
-            </Reveal>
+            <MaskReveal
+              as="h2"
+              delay={0.05}
+              text="I'm a Full-Stack Developer based in Surakarta, Indonesia, building modern web applications and AI-powered solutions."
+              className="max-w-3xl text-balance text-2xl font-semibold leading-[1.2] tracking-tight text-ink sm:text-3xl lg:text-4xl"
+            />
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
                 I enjoy building web products end to end—from responsive interfaces to reliable backend systems and APIs. Alongside web development, I actively experiment with AI integrations and automation. Most of my growth comes from exploring new technologies and sharpening my skills through hands-on personal projects.
@@ -61,9 +61,11 @@ export default function About() {
         <div className="mt-16 grid gap-8 border-t border-line pt-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <Reveal>
-              <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                Education
-              </h3>
+              <MaskReveal
+                as="h3"
+                text="Education"
+                className="text-xl font-semibold tracking-tight text-ink sm:text-2xl"
+              />
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
                 A brief record of my learning journey so far.
               </p>

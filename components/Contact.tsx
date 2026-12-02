@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { VIEWPORT } from "./motion";
+import { VIEWPORT, MaskReveal } from "./motion";
 import { ArrowUpRight, Github, Instagram, Twitter, Mail } from "lucide-react";
 import { TikTokIcon } from "./icons";
 import { profile } from "@/data/profile";
@@ -70,9 +70,12 @@ export default function Contact() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">
             07 — Contact
           </p>
-          <h2 className="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-            Have an idea? Let&apos;s make it real.
-          </h2>
+          <MaskReveal
+            as="h2"
+            delay={0.08}
+            lines={["Have an idea?", "Let's make it real."]}
+            className="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl"
+          />
           <p className="mt-6 max-w-xl text-white/60">
             Open to freelance work, collaborations, or just a good conversation
             about code and technology.

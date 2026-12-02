@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { VIEWPORT } from "./motion";
 import { Star, GitFork, ArrowUpRight, Github, FolderGit2 } from "lucide-react";
-import { Reveal, RevealHeading } from "./motion";
+import { Reveal, MaskReveal } from "./motion";
 import type { GitHubData, GitHubRepo } from "@/lib/types";
 
 const LANG_COLORS: Record<string, string> = {
@@ -28,7 +28,8 @@ function RepoCard({ repo, index }: { repo: GitHubRepo; index: number }) {
     target: cardRef,
     offset: ["start end", "end start"],
   });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+  const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.02, 1.08]);
   return (
     <motion.article
       ref={cardRef}
@@ -47,8 +48,8 @@ function RepoCard({ repo, index }: { repo: GitHubRepo; index: number }) {
         aria-label={`View ${repo.name} on GitHub`}
       >
         <motion.div
-          style={reduce ? undefined : { y: imgY, willChange: "transform" }}
-          className="absolute inset-0 scale-110"
+          style={reduce ? undefined : { y: imgY, scale: imgScale, willChange: "transform" }}
+          className="absolute inset-0"
         >
           <Image
             src={`https://opengraph.githubassets.com/1/ncho1122/${repo.name}`}
@@ -151,7 +152,7 @@ export default function Projects({ data }: { data: GitHubData }) {
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
                 04 — Projects
               </p>
-              <RevealHeading
+              <MaskReveal
                 text="Selected work."
                 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
               />

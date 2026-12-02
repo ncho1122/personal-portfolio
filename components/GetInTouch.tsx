@@ -1,4 +1,4 @@
-import { Reveal, RevealHeading } from "./motion";
+import { Reveal, MaskReveal } from "./motion";
 import ContactForm from "./ContactForm";
 
 export default function GetInTouch() {
@@ -7,7 +7,7 @@ export default function GetInTouch() {
       <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">08 — Get in Touch</p>
-          <RevealHeading
+          <MaskReveal
             text="Send me a message."
             className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
           />

@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useSectionScroll, ParallaxLayer } from "./parallax";
-import { VIEWPORT } from "./motion";
+import { VIEWPORT, MaskReveal } from "./motion";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -101,12 +101,12 @@ export default function Hero() {
             Hello, I&apos;m
           </motion.p>
 
-          <motion.h1
-            variants={item}
+          <MaskReveal
+            as="h1"
+            text={profile.displayName}
+            delay={0.12}
             className="text-balance text-[13vw] font-semibold leading-[0.94] tracking-tight sm:text-6xl md:text-7xl"
-          >
-            {profile.displayName}
-          </motion.h1>
+          />
 
           <motion.div
             variants={item}

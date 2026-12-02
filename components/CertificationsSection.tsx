@@ -2,7 +2,7 @@
 
 import { Award } from "lucide-react";
 import { useSectionScroll, ParallaxLayer } from "./parallax";
-import { Reveal, RevealHeading } from "./motion";
+import { Reveal, MaskReveal } from "./motion";
 import CertificateGallery from "./CertificateGallery";
 import type { Certificate } from "@/data/certificates";
 
@@ -59,7 +59,7 @@ export default function CertificationsSection({ items }: { items: Certificate[] 
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             05 — Certifications
           </p>
-          <RevealHeading
+          <MaskReveal
             text="Certifications & credentials."
             className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
           />
