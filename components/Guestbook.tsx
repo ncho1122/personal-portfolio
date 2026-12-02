@@ -46,6 +46,7 @@ export default function Guestbook() {
   const [configured, setConfigured] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
   const [avatar, setAvatar] = useState<string>(""); // data URL
   const [avatarName, setAvatarName] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -53,13 +54,20 @@ export default function Guestbook() {
   async function load() {
     setLoading(true);
     try {
-      const res = await fetch("/api/comments");
+      const res = await fetch("/api/comments", { cache: "no-store" });
       const json = await res.json();
+      if (!res.ok || !json.ok) {
+        setComments([]);
+        setTotal(0);
+        setLoadError(json.error || "Could not load comments.");
+        return;
+      }
       setComments(json.comments || []);
       setTotal(json.total || 0);
       setConfigured(json.configured !== false);
+      setLoadError("");
     } catch {
-      setError("Could not load comments.");
+      setLoadError("Could not load comments. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -198,6 +206,10 @@ export default function Guestbook() {
           </div>
         ) : loading ? (
           <div className="flex items-center gap-2 text-sm text-muted"><Loader2 size={16} className="animate-spin" /> Loading comments...</div>
+        ) : loadError ? (
+          <div role="status" className="rounded-xl border border-dashed border-line bg-paper p-8 text-center text-sm text-muted">
+            Guestbook is temporarily unavailable. Please try again later.
+          </div>
         ) : comments.length === 0 ? (
           <div className="rounded-xl border border-dashed border-line bg-paper p-8 text-center text-sm text-muted">
             No comments yet — be the first to say hi!
