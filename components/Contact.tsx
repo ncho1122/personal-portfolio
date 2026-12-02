@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { VIEWPORT } from "./motion";
 import { ArrowUpRight, Github, Instagram, Twitter, Mail } from "lucide-react";
 import { TikTokIcon } from "./icons";
 import { profile } from "@/data/profile";
@@ -63,7 +64,7 @@ export default function Contact() {
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={VIEWPORT}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">

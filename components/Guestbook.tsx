@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { VIEWPORT } from "./motion";
 import { MessageSquare, Send, Loader2, ImagePlus, X, AlertCircle } from "lucide-react";
 
 type Comment = {
@@ -138,7 +139,7 @@ export default function Guestbook() {
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={VIEWPORT}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="grid gap-8 lg:grid-cols-[1fr_1.1fr]"
     >

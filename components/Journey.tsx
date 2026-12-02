@@ -1,4 +1,4 @@
-import { Reveal } from "./motion";
+import { Reveal, RevealHeading } from "./motion";
 import { journey } from "@/data/journey";
 
 export default function Journey() {
@@ -9,9 +9,10 @@ export default function Journey() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             06 — Journey
           </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            How I got here.
-          </h2>
+          <RevealHeading
+            text="How I got here."
+            className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+          />
         </Reveal>
 
         <ol className="mt-14 max-w-3xl">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import { MotionConfig } from "framer-motion";
 import Preloader from "@/components/Preloader";
 
 const inter = localFont({
@@ -71,8 +72,14 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
-        <Preloader />
-        {children}
+        <noscript>
+          {/* Reveal animations start hidden; without JS they must stay visible. */}
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <MotionConfig reducedMotion="user">
+          <Preloader />
+          {children}
+        </MotionConfig>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Github, MapPin, Users, BookMarked, ExternalLink } from "lucide-react";
-import { Reveal } from "./motion";
+import { Reveal, RevealHeading } from "./motion";
 import type { GitHubData } from "@/lib/types";
 
 export default function GitHubProfile({ data }: { data: GitHubData }) {
@@ -13,9 +13,10 @@ export default function GitHubProfile({ data }: { data: GitHubData }) {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             03 — GitHub
           </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Open source & activity.
-          </h2>
+          <RevealHeading
+            text="Open source & activity."
+            className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+          />
         </Reveal>
 
         {!data.ok || !p ? (

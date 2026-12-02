@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { VIEWPORT } from "./motion";
 import { Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -54,7 +55,7 @@ export default function ContactForm() {
       onSubmit={onSubmit}
       initial={reduce ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={VIEWPORT}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="rounded-2xl border border-line bg-paper p-6 sm:p-8"
     >

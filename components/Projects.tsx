@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { VIEWPORT } from "./motion";
 import { Star, GitFork, ArrowUpRight, Github, FolderGit2 } from "lucide-react";
-import { Reveal } from "./motion";
+import { Reveal, RevealHeading } from "./motion";
 import type { GitHubData, GitHubRepo } from "@/lib/types";
 
 const LANG_COLORS: Record<string, string> = {
@@ -33,7 +34,7 @@ function RepoCard({ repo, index }: { repo: GitHubRepo; index: number }) {
       ref={cardRef}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={VIEWPORT}
       transition={{ duration: 0.55, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.35)]"
     >
@@ -150,9 +151,10 @@ export default function Projects({ data }: { data: GitHubData }) {
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
                 04 — Projects
               </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Selected work.
-              </h2>
+              <RevealHeading
+                text="Selected work."
+                className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+              />
             </div>
             <p className="max-w-xs text-sm text-muted">
               Pulled live from my public GitHub repositories.

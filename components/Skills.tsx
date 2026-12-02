@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Reveal } from "./motion";
+import { VIEWPORT } from "./motion";
+import { Reveal, RevealHeading } from "./motion";
 import { skillGroups } from "@/data/skills";
 
 export default function Skills() {
@@ -13,15 +14,16 @@ export default function Skills() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             02 — Skills
           </p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            The tools I build with.
-          </h2>
+          <RevealHeading
+            text="The tools I build with."
+            className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
+          />
         </Reveal>
 
         <motion.div
           initial={reduce ? false : "hidden"}
           whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={VIEWPORT}
           variants={{
             hidden: {},
             show: { transition: { staggerChildren: 0.1 } },
