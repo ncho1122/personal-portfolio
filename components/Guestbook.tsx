@@ -76,8 +76,8 @@ export default function Guestbook() {
       setError("Unsupported image. Use JPG, PNG, WEBP, or GIF.");
       return;
     }
-    if (f.size > 5 * 1024 * 1024) {
-      setError("Image too large. Max 5 MB.");
+    if (f.size > 3 * 1024 * 1024) {
+      setError("Image too large. Max 3 MB.");
       return;
     }
     setError("");
@@ -152,7 +152,7 @@ export default function Guestbook() {
 
         {/* Avatar upload */}
         <div className="mt-4">
-          <span className="mb-1.5 block text-xs font-medium text-ink">Profile photo <span className="text-muted">(optional, max 5 MB)</span></span>
+          <span className="mb-1.5 block text-xs font-medium text-ink">Profile photo <span className="text-muted">(optional, max 3 MB)</span></span>
           {avatar ? (
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}

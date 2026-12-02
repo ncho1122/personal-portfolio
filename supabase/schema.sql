@@ -13,6 +13,9 @@ create table if not exists public.comments (
 create index if not exists comments_created_at_idx on public.comments (created_at desc);
 
 alter table public.comments enable row level security;
+revoke all on table public.comments from public, anon, authenticated;
+grant select on table public.comments to anon, authenticated;
+grant select, insert on table public.comments to service_role;
 drop policy if exists "comments are viewable by everyone" on public.comments;
 create policy "comments are viewable by everyone"
   on public.comments for select using (true);
@@ -26,6 +29,8 @@ create table if not exists public.contact_messages (
   created_at timestamptz not null default now()
 );
 alter table public.contact_messages enable row level security;
+revoke all on table public.contact_messages from public, anon, authenticated;
+grant insert on table public.contact_messages to service_role;
 -- No policies => locked down; only service role (server) can access.
 
 insert into storage.buckets (id, name, public)
@@ -34,4 +39,4 @@ on conflict (id) do nothing;
 
 drop policy if exists "avatars are publicly readable" on storage.objects;
 create policy "avatars are publicly readable"
-  on storage.objects for select using (bucket_id = 'avatars');
+  on storage.objects for select to anon, authenticated using (bucket_id = 'avatars');

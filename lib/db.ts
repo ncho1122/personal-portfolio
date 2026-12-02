@@ -16,6 +16,7 @@ export type Db = {
   insertComment(input: { name: string; comment: string; avatarUrl: string | null }): Promise<CommentRow>;
   insertContact(input: { name: string; email: string; message: string }): Promise<void>;
   uploadAvatar(bytes: Buffer, mime: string): Promise<string>;
+  consumeRateLimit?(keyHash: string, limit: number, windowSeconds: number): Promise<boolean>;
 };
 
 // ── Supabase driver ───────────────────────────────────────────
@@ -25,6 +26,11 @@ function supabaseDb(url: string, key: string): Db {
   });
   return {
     driver: "supabase",
+    async consumeRateLimit(keyHash, limit, windowSeconds) {
+      const { data, error } = await sb.rpc("consume_public_rate_limit", { p_key_hash: keyHash, p_limit: limit, p_window_seconds: windowSeconds });
+      if (error) throw error;
+      return data === true;
+    },
     async listComments(limit) {
       const { data, error, count } = await sb
         .from("comments")
@@ -71,6 +77,10 @@ function postgresDb(conn: string): Db {
   const p = getPool(conn);
   return {
     driver: "postgres",
+    async consumeRateLimit(keyHash, limit, windowSeconds) {
+      const { rows } = await p.query<{ allowed: boolean }>("select public.consume_public_rate_limit($1, $2, $3) as allowed", [keyHash, limit, windowSeconds]);
+      return rows[0]?.allowed === true;
+    },
     async listComments(limit) {
       const [{ rows }, cnt] = await Promise.all([
         p.query<CommentRow>(

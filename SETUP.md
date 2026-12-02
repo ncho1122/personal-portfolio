@@ -35,10 +35,12 @@ environment variables in **Vercel → Project → Settings → Environment Varia
 
 (Or `DATABASE_URL` instead of the two Supabase vars for plain Postgres.)
 
-## Security built in
-- Server-side validation + length caps on every field
-- Honeypot field (silent bot trap)
-- In-memory rate limiting (contact 5/hr, comments 5/10min per IP)
-- Avatar: MIME whitelist (jpg/png/webp/gif) + 5 MB cap
-- XSS-safe: comments stored as plain text, React escapes on render (verified — no script executes)
-- Service role key used only server-side; never sent to the browser
+## Security setup and verification
+- Run `supabase/migrations/202612020001_security_hardening.sql` in the Supabase SQL Editor. It is additive and preserves existing comments/messages. It revokes public write grants, restricts comments to reads, secures contact/rate-limit tables, and creates shared rate-limit RPC state.
+- Deploy/redeploy after setting environment variables. Keep `SUPABASE_SERVICE_ROLE_KEY` and `RESEND_API_KEY` server-only; never use `NEXT_PUBLIC_` prefixes.
+- Server-side field validation, strict JSON/content-type checks, request-size caps, and honeypot are enabled.
+- Avatar uploads are capped at 3 MB (JSON body cap 4.4 MiB remains under Vercel's 4.5 MB function cap), allowlisted and checked against file signatures; files use server-generated names.
+- Comments remain plain text; React escapes text at render time.
+- Shared rate limiting uses the SQL function when the migration has been applied; if unavailable, a per-instance fallback is used and is not a durable serverless limit.
+- Contact success is returned only after Resend reports successful acceptance. DB archival failure is logged without changing a successful delivery response.
+- No POST testing is performed against production.

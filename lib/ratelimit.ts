@@ -1,24 +1,42 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { isIP } from "node:net";
+import { getDb } from "@/lib/db";
 
-// Simple in-memory sliding-window rate limiter (per serverless instance).
-// Good enough for a portfolio; for heavy abuse, put a CDN/WAF in front.
 type Hit = { count: number; resetAt: number };
 const store = new Map<string, Hit>();
 
-export function rateLimit(key: string, limit: number, windowMs: number) {
-  const now = Date.now();
-  const hit = store.get(key);
-  if (!hit || hit.resetAt < now) {
-    store.set(key, { count: 1, resetAt: now + windowMs });
-    return { ok: true, remaining: limit - 1 };
-  }
-  hit.count += 1;
-  if (hit.count > limit) return { ok: false, remaining: 0 };
-  return { ok: true, remaining: limit - hit.count };
+export function clientIp(req: Request): string {
+  // Vercel overwrites its forwarding headers at the edge. Don't trust arbitrary XFF chains elsewhere.
+  const candidate = process.env.VERCEL === "1"
+    ? (req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-forwarded-for") || "").trim()
+    : "local";
+  return isIP(candidate) ? candidate : "unknown";
 }
 
-export function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
+export async function rateLimit(key: string, limit: number, windowMs: number) {
+  const db = getDb();
+  if (db?.consumeRateLimit) {
+    const digest = createHash("sha256").update(key).digest("hex");
+    try {
+      return { ok: await db.consumeRateLimit(digest, limit, Math.ceil(windowMs / 1000)), shared: true };
+    } catch (error) {
+      console.error("shared rate limit unavailable; using per-instance fallback");
+    }
+  }
+  const now = Date.now();
+  const hit = store.get(key);
+  if (!hit || hit.resetAt <= now) {
+    if (store.size >= 10_000) {
+      for (const [storedKey, value] of store) {
+        if (value.resetAt <= now) store.delete(storedKey);
+        if (store.size < 8_000) break;
+      }
+    }
+    store.set(key, { count: 1, resetAt: now + windowMs });
+    return { ok: true, shared: false };
+  }
+  if (hit.count >= limit) return { ok: false, shared: false };
+  hit.count++;
+  return { ok: true, shared: false };
 }
