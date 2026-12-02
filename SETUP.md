@@ -8,9 +8,10 @@ environment variables in **Vercel → Project → Settings → Environment Varia
 ## 1. Database (Supabase — recommended for Vercel)
 
 1. Create a project at https://supabase.com
-2. Open **SQL Editor** → paste the contents of `supabase/schema.sql` → Run.
-   This creates `comments`, `contact_messages`, RLS policies, and the `avatars` bucket.
-3. Go to **Project Settings → API** and copy:
+2. Open **SQL Editor** → paste `supabase/schema.sql` → Run (initial tables).
+3. Run `supabase/migrations/202612020001_security_hardening.sql` (restricts grants and installs shared persistent rate-limit RPC/state). This is additive; it does not delete existing records.
+   It also creates `comments`, `contact_messages`, RLS policies, and the `avatars` bucket.
+4. Go to **Project Settings → API** and copy:
    - `Project URL` → `SUPABASE_URL`
    - `service_role` secret key → `SUPABASE_SERVICE_ROLE_KEY` (server-only, never expose)
 
@@ -36,7 +37,7 @@ environment variables in **Vercel → Project → Settings → Environment Varia
 (Or `DATABASE_URL` instead of the two Supabase vars for plain Postgres.)
 
 ## Security setup and verification
-- Run `supabase/migrations/202612020001_security_hardening.sql` in the Supabase SQL Editor. It is additive and preserves existing comments/messages. It revokes public write grants, restricts comments to reads, secures contact/rate-limit tables, and creates shared rate-limit RPC state.
+- Run `supabase/migrations/202612020001_security_hardening.sql` in Supabase SQL Editor after the initial schema. It is additive and preserves existing comments/messages. It revokes public write grants, restricts comments to reads, secures contact/rate-limit tables, and creates shared rate-limit RPC state. Production write endpoints fail closed (503) if shared rate limiting is unavailable.
 - Deploy/redeploy after setting environment variables. Keep `SUPABASE_SERVICE_ROLE_KEY` and `RESEND_API_KEY` server-only; never use `NEXT_PUBLIC_` prefixes.
 - Server-side field validation, strict JSON/content-type checks, request-size caps, and honeypot are enabled.
 - Avatar uploads are capped at 3 MB (JSON body cap 4.4 MiB remains under Vercel's 4.5 MB function cap), allowlisted and checked against file signatures; files use server-generated names.

@@ -11,6 +11,7 @@ export async function GET(req: Request) {
   if (!db) return NextResponse.json({ ok: true, comments: [], total: 0, configured: false }, { headers: { "Cache-Control": "no-store" } });
   try {
     const rl = await rateLimit(`comments-read:${clientIp(req)}`, 60, 60 * 1000);
+    if (rl.unavailable) return NextResponse.json({ ok: false, error: "Service is temporarily unavailable." }, { status: 503, headers: { "Cache-Control": "no-store" } });
     if (!rl.ok) return NextResponse.json({ ok: false, error: "Please wait before refreshing comments." }, { status: 429, headers: { "Cache-Control": "no-store" } });
     const { comments, total } = await db.listComments(50);
     return NextResponse.json({ ok: true, comments, total, configured: true }, { headers: { "Cache-Control": "no-store" } });
@@ -35,6 +36,7 @@ export async function POST(req: Request) {
     if (!v.ok) return NextResponse.json({ ok: false, error: "Please fix the highlighted fields.", fields: v.errors }, { status: 400 });
 
     const rl = await rateLimit(`comment:${clientIp(req)}`, 5, 10 * 60 * 1000);
+    if (rl.unavailable) return NextResponse.json({ ok: false, error: "Service is temporarily unavailable." }, { status: 503 });
     if (!rl.ok) return NextResponse.json({ ok: false, error: "You're commenting too fast. Please wait a few minutes." }, { status: 429 });
     const input = body as Record<string, unknown>;
     const decoded = decodeAvatarDataUrl(input.avatar || "");

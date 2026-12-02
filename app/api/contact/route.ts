@@ -27,6 +27,7 @@ export async function POST(req: Request) {
     const key = process.env.RESEND_API_KEY;
     if (!key) return NextResponse.json({ ok: false, error: "Contact email is temporarily unavailable. Please email me directly." }, { status: 503 });
     const rl = await rateLimit(`contact:${clientIp(req)}`, 5, 60 * 60 * 1000);
+    if (rl.unavailable) return NextResponse.json({ ok: false, error: "Service is temporarily unavailable." }, { status: 503 });
     if (!rl.ok) return NextResponse.json({ ok: false, error: "Too many messages. Please try again later." }, { status: 429 });
 
     const resend = new Resend(key);

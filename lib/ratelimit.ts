@@ -16,13 +16,17 @@ export function clientIp(req: Request): string {
 
 export async function rateLimit(key: string, limit: number, windowMs: number) {
   const db = getDb();
-  if (db?.consumeRateLimit) {
-    const digest = createHash("sha256").update(key).digest("hex");
-    try {
-      return { ok: await db.consumeRateLimit(digest, limit, Math.ceil(windowMs / 1000)), shared: true };
-    } catch (error) {
-      console.error("shared rate limit unavailable; using per-instance fallback");
+  if (db) {
+    if (db.consumeRateLimit) {
+      const digest = createHash("sha256").update(key).digest("hex");
+      try {
+        return { ok: await db.consumeRateLimit(digest, limit, Math.ceil(windowMs / 1000)), shared: true, unavailable: false };
+      } catch {
+        console.error("shared rate limit unavailable");
+      }
     }
+    // With a production database configured, fail closed until the shared limiter migration exists.
+    if (process.env.VERCEL === "1") return { ok: false, shared: false, unavailable: true };
   }
   const now = Date.now();
   const hit = store.get(key);
@@ -34,9 +38,9 @@ export async function rateLimit(key: string, limit: number, windowMs: number) {
       }
     }
     store.set(key, { count: 1, resetAt: now + windowMs });
-    return { ok: true, shared: false };
+    return { ok: true, shared: false, unavailable: false };
   }
-  if (hit.count >= limit) return { ok: false, shared: false };
+  if (hit.count >= limit) return { ok: false, shared: false, unavailable: false };
   hit.count++;
-  return { ok: true, shared: false };
+  return { ok: true, shared: false, unavailable: false };
 }
