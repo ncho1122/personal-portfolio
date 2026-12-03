@@ -1,10 +1,12 @@
 import { Reveal, MaskReveal } from "./motion";
+import SectionBackdrop from "./SectionBackdrop";
 import ContactForm from "./ContactForm";
 
 export default function GetInTouch() {
   return (
-    <section id="get-in-touch" className="border-b border-line bg-paper">
-      <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
+    <section id="get-in-touch" className="relative overflow-hidden border-b border-line bg-paper">
+      <SectionBackdrop variant="get-in-touch" />
+      <div className="relative z-10 mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">08 — Get in Touch</p>
           <MaskReveal

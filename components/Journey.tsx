@@ -1,10 +1,12 @@
 import { Reveal, MaskReveal } from "./motion";
+import SectionBackdrop from "./SectionBackdrop";
 import { journey } from "@/data/journey";
 
 export default function Journey() {
   return (
-    <section id="journey" className="border-b border-line">
-      <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
+    <section id="journey" className="relative overflow-hidden border-b border-line">
+      <SectionBackdrop variant="journey" />
+      <div className="relative z-10 mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             06 — Journey

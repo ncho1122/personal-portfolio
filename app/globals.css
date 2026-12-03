@@ -13,7 +13,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -41,6 +41,7 @@ body {
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .shape-float { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
@@ -56,12 +57,22 @@ body {
   background-size: 56px 56px;
 }
 
-.text-balance { text-wrap: balance; }
-
-/* Offset anchored sections so the sticky navbar never covers the heading */
-section[id] {
-  scroll-margin-top: 5rem;
+/* Shared section decoration — slow, transform-only drift */
+@keyframes shape-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--shape-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(var(--shape-x, 0px), var(--shape-y, 0px), 0)
+      rotate(calc(var(--shape-rotate, 0deg) + var(--shape-rotate-drift, 0deg)));
+  }
 }
+
+.shape-float {
+  animation: shape-drift 26s ease-in-out infinite;
+}
+
+.text-balance { text-wrap: balance; }
 
 /* ── Animated preloader ─────────────────────────────────── */
 .preloader {

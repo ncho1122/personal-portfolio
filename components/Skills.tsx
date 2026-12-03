@@ -3,13 +3,15 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { VIEWPORT } from "./motion";
 import { Reveal, MaskReveal } from "./motion";
+import SectionBackdrop from "./SectionBackdrop";
 import { skillGroups } from "@/data/skills";
 
 export default function Skills() {
   const reduce = useReducedMotion();
   return (
-    <section id="skills" className="border-b border-line bg-paper">
-      <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
+    <section id="skills" className="relative overflow-hidden border-b border-line bg-paper">
+      <SectionBackdrop variant="skills" />
+      <div className="relative z-10 mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             02 — Skills

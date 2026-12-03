@@ -22,7 +22,7 @@ function CertificateCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_18px_44px_-26px_rgba(0,0,0,0.35)]"
+      className="group relative flex flex-col"
     >
       <button
         type="button"

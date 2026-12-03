@@ -1,4 +1,5 @@
 import { Reveal, MaskReveal, RevealGroup, RevealItem } from "./motion";
+import SectionBackdrop from "./SectionBackdrop";
 import AboutVisual from "./AboutVisual";
 import EducationTimeline from "./EducationTimeline";
 import { profile } from "@/data/profile";
@@ -14,8 +15,9 @@ const interests = [
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-line">
-      <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
+    <section id="about" className="relative overflow-hidden border-b border-line">
+      <SectionBackdrop variant="about" />
+      <div className="relative z-10 mx-auto max-w-shell px-6 py-24 sm:py-32">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <Reveal>

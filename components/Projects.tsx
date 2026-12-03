@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { VIEWPORT } from "./motion";
 import { Star, GitFork, ArrowUpRight, Github, FolderGit2 } from "lucide-react";
 import { Reveal, MaskReveal } from "./motion";
+import SectionBackdrop from "./SectionBackdrop";
 import type { GitHubData, GitHubRepo } from "@/lib/types";
 
 const LANG_COLORS: Record<string, string> = {
@@ -144,8 +145,9 @@ export default function Projects({ data }: { data: GitHubData }) {
   const repos = data.repos;
 
   return (
-    <section id="projects" className="border-b border-line">
-      <div className="mx-auto max-w-shell px-6 py-24 sm:py-32">
+    <section id="projects" className="relative overflow-hidden border-b border-line">
+      <SectionBackdrop variant="projects" />
+      <div className="relative z-10 mx-auto max-w-shell px-6 py-24 sm:py-32">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

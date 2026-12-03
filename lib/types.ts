@@ -32,3 +32,16 @@ export type GitHubData = {
   ok: boolean;
   error?: string;
 };
+
+export type ContributionDay = {
+  date: string;
+  count: number;
+  level: number;
+};
+
+export type GitHubContributions = {
+  days: ContributionDay[];
+  total: number;
+  ok: boolean;
+  error?: string;
+};

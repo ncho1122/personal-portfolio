@@ -10,14 +10,17 @@ import Contact from "@/components/Contact";
 import GetInTouch from "@/components/GetInTouch";
 import GuestbookSection from "@/components/GuestbookSection";
 import Footer from "@/components/Footer";
-import { getGitHubData } from "@/lib/github";
+import { getGitHubData, getGitHubContributions } from "@/lib/github";
 import { certificates, isValidCertificate } from "@/data/certificates";
 import { profile } from "@/data/profile";
 
 export const revalidate = 3600;
 
 export default async function Home() {
-  const github = await getGitHubData(profile.githubUsername);
+  const [github, contributions] = await Promise.all([
+    getGitHubData(profile.githubUsername),
+    getGitHubContributions(profile.githubUsername),
+  ]);
   const certs = certificates.filter(isValidCertificate);
 
   return (
@@ -27,7 +30,7 @@ export default async function Home() {
         <Hero />
         <About />
         <Skills />
-        <GitHubProfile data={github} />
+        <GitHubProfile data={contributions} username={profile.githubUsername} />
         <Projects data={github} />
         <CertificationsSection items={certs} />
         <Journey />
