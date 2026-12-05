@@ -31,7 +31,7 @@ export const certificates: Certificate[] = [
     issuer: "Dicoding",
     date: "2025-09-28",
     category: "Technology",
-    image: "/certificates/sertifikat-002.pdf",
+    image: "/certificates/sertifikat-001.png",
   },
   {
     id: "certificate-002",
@@ -40,7 +40,15 @@ export const certificates: Certificate[] = [
     date: "2026-11-14",
     category: "Technology",
     image: "/certificates/sertifikat-002.png",
-  },  
+  },
+  {
+    id: "certificate-001",
+    title: "Dasar AI",
+    issuer: "Dicoding",
+    date: "2025-09-28",
+    category: "Technology",
+    image: "/certificates/sertifikat-003.pdf",
+  },
 ];
 
 
