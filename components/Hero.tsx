@@ -29,7 +29,7 @@ export default function Hero() {
     <section
       ref={ref}
       id="home"
-      className="relative overflow-hidden border-b border-line bg-grid"
+      className="relative overflow-hidden border-b border-line"
     >
       <SectionBackdrop variant="home" />
 

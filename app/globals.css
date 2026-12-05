@@ -57,6 +57,13 @@ body {
   background-size: 56px 56px;
 }
 
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
 /* Shared section decoration — slow, transform-only drift */
 @keyframes shape-drift {
   0%, 100% {
