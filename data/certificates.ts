@@ -31,7 +31,7 @@ export const certificates: Certificate[] = [
     issuer: "BINUS Online",
     date: "2026-11-14",
     category: "Technology",
-    image: "/certificates/image.png",
+    image: "/certificates/sertifikat-002.png",
   },
 ];
 
