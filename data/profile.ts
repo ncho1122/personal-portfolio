@@ -28,7 +28,7 @@ export const profile = {
   },
 
   // SEO
-  siteUrl: "https://personal-portfolio.vercel.app",
+  siteUrl: "https://www.nicholas.biz.id",
 };
 
 export type Profile = typeof profile;
