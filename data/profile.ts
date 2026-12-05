@@ -13,7 +13,7 @@ export const profile = {
   tagline:
     "Building digital experiences through code, creativity, and technology.",
   // Availability badge — set to "" to hide it completely.
-  availability: "Available for freelance & collaborations",
+  availability: "Available for collaborations",
 
   // GitHub username — drives the live GitHub integration.
   githubUsername: "ncho1122",
