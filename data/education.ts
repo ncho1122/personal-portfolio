@@ -60,7 +60,7 @@ export const education: EducationEntry[] = [
     school: "SMA Widya Wacana Surakarta",
     period: "2026–Present",
     status: "current",
-    grade: "Grade 10 (Kelas X)",
+    grade: "Grade 10",
     mapsUrl: "https://maps.app.goo.gl/BS9ueWifxdwsug3y6",
     logo: "/schools/sma.png",
   },
