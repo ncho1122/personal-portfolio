@@ -27,12 +27,20 @@ export type Certificate = {
 export const certificates: Certificate[] = [
   {
     id: "certificate-001",
+    title: "Dasar AI",
+    issuer: "Dicoding",
+    date: "2025-09-28",
+    category: "Technology",
+    image: "/certificates/sertifikat-002.pdf",
+  },
+  {
+    id: "certificate-002",
     title: "C Programming",
     issuer: "BINUS Online",
     date: "2026-11-14",
     category: "Technology",
     image: "/certificates/sertifikat-002.png",
-  },
+  },  
 ];
 
 
